@@ -17,6 +17,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Postcode Finder, DG Trailer Plan and DG Check for the XFM Brisbane QLD depot. Staff access only.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XFM Depot Tools · Brisbane QLD depot">
+<meta property="og:description" content="Postcode Finder, DG Trailer Plan and DG Check for the XFM Brisbane QLD depot. Staff access only.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XFM · Depot Tools</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230D1012%22/%3E%3Cg%20transform%3D%22translate%280%202%29%22%3E%3Crect%20x%3D%227%22%20y%3D%2218%22%20width%3D%2232%22%20height%3D%2220%22%20rx%3D%222.5%22%20fill%3D%22%2300C1DE%22/%3E%3Cpath%20d%3D%22M41%2024h8.5c1.2%200%202.3.6%203%201.6l4%205.6c.3.5.5%201%20.5%201.6V38H41z%22%20fill%3D%22%2300C1DE%22/%3E%3Cpath%20d%3D%22M44%2027h5.5l3%204.5H44z%22%20fill%3D%22%230D1012%22/%3E%3Crect%20x%3D%225%22%20y%3D%2238%22%20width%3D%2254%22%20height%3D%223.5%22%20rx%3D%221.5%22%20fill%3D%22%2300C1DE%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2243.5%22%20r%3D%225%22%20fill%3D%22%230D1012%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2243.5%22%20r%3D%223.4%22%20fill%3D%22%23E9F3F5%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2243.5%22%20r%3D%225%22%20fill%3D%22%230D1012%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2243.5%22%20r%3D%223.4%22%20fill%3D%22%23E9F3F5%22/%3E%3Cpath%20d%3D%22M11%2024h22M11%2029h22M11%2034h22%22%20stroke%3D%22%230D1012%22%20stroke-width%3D%221.6%22%20opacity%3D%22.35%22/%3E%3C/g%3E%3C/svg%3E">
@@ -377,7 +381,7 @@ html.gated body>*:not(.gate):not(.terms){visibility:hidden}
 .slhead.sec{background:#0D1012;color:#00C1DE}
 .badge.secb{font-size:20px;padding:12px 8px;min-width:64px;background:#0D1012}
 /* PIN */
-.pinwrap{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:20px}
+.pinwrap{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
 .pinbox{background:var(--surface);border-radius:18px;padding:24px 22px 16px;width:min(340px,100%);text-align:center;position:relative;overflow:hidden}
 .pinbox::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,var(--vis) 0 10px,var(--ink) 10px 20px)}
 .pinbox h3{margin:4px 0 0;font:900 28px var(--display)}
@@ -390,13 +394,26 @@ html.gated body>*:not(.gate):not(.terms){visibility:hidden}
 .pincx{margin-top:8px;border:0;background:none;color:var(--muted);font-weight:600;cursor:pointer;padding:8px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== design rules pass (Dec 2026) ===== */
+/* A12: code + PIN boxes switch off the outline, so show focus with the border */
+#gateCode:focus-visible,#pin:focus-visible{border-color:var(--vis);box-shadow:0 0 0 4px var(--glow)}
+/* A5/A13: on really small phones let the header wrap instead of the title running into the clock */
+@media (max-width:359px){.top{flex-wrap:wrap}.top .tools{margin-left:auto}#q{font-size:21px}}
+/* A7: slashed zeros so 0 and O can't get mixed up in codes and numbers */
+.sz{font-variant-numeric:slashed-zero}
+/* B5: bigger tap targets on phones, looks the same, just easier to hit */
+@media (pointer:coarse){
+  .tlink{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+  .tpill{min-height:44px}
+}
 /* terms of use popup (link sits in the footers) */
 .tlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .tlink:hover{color:var(--vis)}
 .tfoot{margin:22px 0 6px;text-align:center;font-size:12px;color:var(--muted)}
-.terms{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.terms{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
 .terms[hidden]{display:none}
-.tbox{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;text-align:left;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.tbox{width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;text-align:left;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .tbox h3{margin:0 0 2px;font:900 28px/1.05 var(--display);letter-spacing:.02em}
 .tbox h4{margin:18px 0 6px;font:800 15px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--vis)}
 .tbox p{margin:4px 0;font-size:14px;line-height:1.5;color:var(--ink)}
@@ -436,7 +453,7 @@ html.gated body>*:not(.gate):not(.terms){visibility:hidden}
     <div class="gbrand"><i></i><div><div class="co"><span class="cx">XFM</span></div><div class="tool">Postcode Database</div></div></div>
     <h1 id="gateT">XFM staff only</h1>
     <p>Enter the XFM access code to open the bay chart. You only need to do this once on each device.</p>
-    <input id="gateCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Access code" aria-label="Access code" enterkeyhint="go">
+    <input id="gateCode" class="sz" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Access code" aria-label="Access code" enterkeyhint="go">
     <p class="gerr" id="gateErr" role="alert"></p>
     <button id="gateGo" type="button">Unlock</button>
     <small>Don’t have the code? Ask Kurt. · <button class="tlink" type="button" data-terms>Terms of use</button></small>
@@ -471,7 +488,7 @@ html.gated body>*:not(.gate):not(.terms){visibility:hidden}
     <div class="search">
       <div class="field">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="q" type="search" placeholder="Suburb or postcode" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" aria-label="Search by suburb or postcode">
+        <input id="q" class="sz" type="search" placeholder="Suburb or postcode" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" aria-label="Search by suburb or postcode">
         <button id="clear" class="fbtn" type="button" hidden>Clear</button>
         <button id="mic" class="fbtn" type="button" aria-label="Say a suburb" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <span class="laser" id="laser"></span>
@@ -486,7 +503,7 @@ html.gated body>*:not(.gate):not(.terms){visibility:hidden}
             </div>
             <div class="pallet"><span class="deck"></span><span class="blk b1"></span><span class="blk b2"></span><span class="blk b3"></span></div>
           </div>
-          <div class="info"><div class="sub" id="pSub"></div><div class="pc"><span class="chev"><i></i><i></i><i></i></span><span id="pPc"></span></div><div id="pWarn"></div></div>
+          <div class="info"><div class="sub" id="pSub"></div><div class="pc"><span class="chev"><i></i><i></i><i></i></span><span id="pPc" class="sz"></span></div><div id="pWarn"></div></div>
         </div>
       </div>
       <p class="hint" id="hint"></p>
@@ -986,6 +1003,7 @@ document.getElementById("homeBtn").onclick=()=>showWelcome();
       <li>Don’t copy, change, republish or sell the code or design without Kurt’s written permission.</li>
       <li>The XFM name and the depot information (bay chart, sections) belong to Xpress Freight Management.</li>
       <li>This site doesn’t collect any personal information. Your settings and recent searches stay on your own device.</li>
+      <li>The fonts load from Google Fonts, and the PDF tool loads from cdnjs. Those services can see your device’s IP address, like any website you visit.</li>
     </ul>
 
     <h4>AI disclosure</h4>

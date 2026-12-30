@@ -16,6 +16,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Mark where the DGs are on a trailer and check DG classes against the ADG 7.7 vehicle chart. XFM Brisbane QLD depot staff only.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XFM DG Trailer Plan">
+<meta property="og:description" content="Mark where the DGs are on a trailer and check DG classes against the ADG 7.7 vehicle chart. XFM Brisbane QLD depot staff only.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XFM · DG Trailer Plan</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230D1012%22/%3E%3Cg%20transform%3D%22translate%280%202%29%22%3E%3Crect%20x%3D%227%22%20y%3D%2218%22%20width%3D%2232%22%20height%3D%2220%22%20rx%3D%222.5%22%20fill%3D%22%2300C1DE%22/%3E%3Cpath%20d%3D%22M41%2024h8.5c1.2%200%202.3.6%203%201.6l4%205.6c.3.5.5%201%20.5%201.6V38H41z%22%20fill%3D%22%2300C1DE%22/%3E%3Cpath%20d%3D%22M44%2027h5.5l3%204.5H44z%22%20fill%3D%22%230D1012%22/%3E%3Crect%20x%3D%225%22%20y%3D%2238%22%20width%3D%2254%22%20height%3D%223.5%22%20rx%3D%221.5%22%20fill%3D%22%2300C1DE%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2243.5%22%20r%3D%225%22%20fill%3D%22%230D1012%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2243.5%22%20r%3D%223.4%22%20fill%3D%22%23E9F3F5%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2243.5%22%20r%3D%225%22%20fill%3D%22%230D1012%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2243.5%22%20r%3D%223.4%22%20fill%3D%22%23E9F3F5%22/%3E%3Cpath%20d%3D%22M11%2024h22M11%2029h22M11%2034h22%22%20stroke%3D%22%230D1012%22%20stroke-width%3D%221.6%22%20opacity%3D%22.35%22/%3E%3C/g%3E%3C/svg%3E">
@@ -181,7 +185,7 @@ html.desk .planwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
 .disclaim{font-size:12px;color:var(--muted);margin:14px 2px 0;line-height:1.4}
 
 /* picker */
-.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
 .pick{width:min(560px,100%);max-height:92vh;overflow-y:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 16px);position:relative}
 .pick::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-radius:20px 20px 0 0;background:repeating-linear-gradient(-45deg,var(--warn) 0 10px,var(--ink) 10px 20px)}
 .pick h3{margin:6px 0 2px;font:900 26px var(--display)}
@@ -257,13 +261,24 @@ html.desk .planwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
 .big2{width:100%;margin-top:12px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px;font-weight:700;cursor:pointer}
 .in{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;font-size:17px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== design rules pass (Dec 2026) ===== */
+/* A5/A13: on really small phones stack the pickers so "NORTH" and the date aren't cut off */
+@media (max-width:359px){.row2{grid-template-columns:1fr}.route .from{padding-inline:10px;font-size:24px}.route .arrow{display:none}#dest{font-size:18px;padding-left:10px}}
+/* A7: slashed zeros so 0 and O can't get mixed up in codes and numbers */
+.sz{font-variant-numeric:slashed-zero}
+/* B5: bigger tap targets on phones, looks the same, just easier to hit */
+@media (pointer:coarse){
+  .tlink{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+  .homel{min-height:44px}
+}
 /* terms of use popup (link sits in the footers) */
 .tlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .tlink:hover{color:var(--vis)}
 .tfoot{margin:22px 0 6px;text-align:center;font-size:12px;color:var(--muted)}
-.terms{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.terms{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
 .terms[hidden]{display:none}
-.tbox{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;text-align:left;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.tbox{width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;text-align:left;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .tbox h3{margin:0 0 2px;font:900 28px/1.05 var(--display);letter-spacing:.02em}
 .tbox h4{margin:18px 0 6px;font:800 15px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--vis)}
 .tbox p{margin:4px 0;font-size:14px;line-height:1.5;color:var(--ink)}
@@ -288,7 +303,7 @@ html.desk .planwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,
       <label class="f" for="dest">Going to</label>
       <div class="route"><span class="from">BNE</span><span class="arrow">→</span><select id="dest"></select></div>
       <div class="row2" style="margin-top:4px">
-        <div><label class="f" for="tno">Trailer number</label><select id="tno"></select></div>
+        <div><label class="f" for="tno">Trailer number</label><select id="tno" class="sz"></select></div>
         <div><label class="f" for="tdate">Date</label><select id="tdate"></select></div>
       </div>
       <label class="f">Trailer set-up</label>
@@ -734,6 +749,7 @@ if(location.hash==="#check"){drawCheck();show("vCheck")}
       <li>Don’t copy, change, republish or sell the code or design without Kurt’s written permission.</li>
       <li>The XFM name and the depot information (bay chart, sections) belong to Xpress Freight Management.</li>
       <li>This site doesn’t collect any personal information. Your settings and recent searches stay on your own device.</li>
+      <li>The fonts load from Google Fonts, and the PDF tool loads from cdnjs. Those services can see your device’s IP address, like any website you visit.</li>
     </ul>
 
     <h4>AI disclosure</h4>
